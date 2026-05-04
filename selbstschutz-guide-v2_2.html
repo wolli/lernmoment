@@ -1,0 +1,969 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Selbstschutz & Deeskalation — Praxishandbuch</title>
+<meta name="description" content="Praxiswissen für Konfliktvermeidung, Deeskalation und persönlichen Schutz.">
+<meta property="og:title" content="Selbstschutz & Deeskalation — Praxishandbuch">
+<meta property="og:description" content="Praxiswissen für Konfliktvermeidung, Deeskalation und persönlichen Schutz — strukturiert, direkt, ohne Umschweife.">
+<meta property="og:type" content="website">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=DM+Mono:wght@400;500&family=DM+Sans:ital,wght@0,300;0,400;0,700;1,400&display=swap" rel="stylesheet">
+<style>
+/* ══════════════════════════════════════════
+   BASE RESET & VARIABLES
+══════════════════════════════════════════ */
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+:root {
+  --ink: #0f0e0b; --paper: #f5f0e8; --accent: #e8c84a; --muted: #7a7568;
+  --green-bg:#d4f0d4;--green-text:#1a4a1a;
+  --yellow-bg:#fff4c4;--yellow-text:#5a3e00;
+  --orange-bg:#ffe0b0;--orange-text:#6a2e00;
+  --red-bg:#ffc8c8;--red-text:#5a0a0a;
+  --font-d:'Bebas Neue',impact,sans-serif;
+  --font-b:'DM Sans',sans-serif;
+  --font-m:'DM Mono',monospace;
+}
+html { scroll-behavior:smooth; }
+body { background:var(--paper);color:var(--ink);font-family:var(--font-b);font-size:16px;line-height:1.6;overflow-x:hidden; }
+body::before { content:'';position:fixed;inset:0;background-image:url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.04'/%3E%3C/svg%3E");pointer-events:none;z-index:9999;opacity:.5; }
+
+/* ══════════════════════════════════════════
+   LANG SWITCHER
+══════════════════════════════════════════ */
+.lang-bar { background:#1a1a1a;border-bottom:2px solid #333;display:flex;justify-content:flex-end; }
+.lang-bar-inner { max-width:960px;margin:0 auto;padding:0 2rem;display:flex;gap:0; }
+.lang-btn { font-family:var(--font-m);font-size:10px;letter-spacing:.14em;text-transform:uppercase;color:#666;background:none;border:none;border-right:1px solid #333;padding:.5rem .9rem;cursor:pointer;transition:color .15s,background .15s; }
+.lang-btn:first-child { border-left:1px solid #333; }
+.lang-btn:hover { color:var(--accent); }
+.lang-btn.active { color:var(--accent);background:rgba(232,200,74,.08); }
+[data-lang] { display:none; }
+[data-lang].visible { display:block; }
+
+/* ══════════════════════════════════════════
+   MASTHEAD
+══════════════════════════════════════════ */
+.masthead { background:var(--ink);color:var(--paper);border-bottom:6px solid var(--accent);position:relative;overflow:hidden; }
+.masthead-inner { max-width:960px;margin:0 auto;padding:3rem 2rem 2.5rem;display:grid;grid-template-columns:1fr auto;gap:2rem;align-items:end; }
+.masthead-label { font-family:var(--font-m);font-size:11px;letter-spacing:.18em;text-transform:uppercase;color:#888;margin-bottom:.75rem; }
+.masthead-title { font-family:var(--font-d);font-size:clamp(4rem,10vw,7rem);line-height:.95;color:var(--paper); }
+.masthead-title em { color:var(--accent);font-style:normal; }
+.masthead-sub { font-size:14px;color:#aaa;line-height:1.65;max-width:420px;margin-top:1rem; }
+.masthead-right { display:flex;flex-direction:column;align-items:flex-end;gap:1rem; }
+.masthead-badge { background:var(--accent);color:var(--ink);font-family:var(--font-d);font-size:1.1rem;padding:.5rem 1rem;letter-spacing:.05em; }
+.qr-box { background:#fff;padding:8px;width:96px;height:96px;display:flex;align-items:center;justify-content:center;border:3px solid var(--accent); }
+.qr-box svg { width:80px;height:80px; }
+.qr-label { font-family:var(--font-m);font-size:9px;letter-spacing:.1em;text-transform:uppercase;color:#666;text-align:center;margin-top:4px; }
+
+/* ══════════════════════════════════════════
+   NAV
+══════════════════════════════════════════ */
+.nav { background:var(--ink);border-bottom:3px solid var(--accent);position:sticky;top:0;z-index:100; }
+.nav-inner { max-width:960px;margin:0 auto;padding:0 2rem;display:flex;gap:0;overflow-x:auto;scrollbar-width:none; }
+.nav-inner::-webkit-scrollbar { display:none; }
+.nav-link { font-family:var(--font-m);font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:#888;text-decoration:none;padding:.75rem 1rem;border-right:1px solid #333;white-space:nowrap;transition:color .2s,background .2s; }
+.nav-link:first-child { border-left:1px solid #333; }
+.nav-link:hover { color:var(--accent);background:rgba(232,200,74,.05); }
+
+/* ══════════════════════════════════════════
+   LAYOUT & SECTIONS
+══════════════════════════════════════════ */
+.page { max-width:960px;margin:0 auto;padding:0 2rem 4rem; }
+.section-header { display:flex;align-items:baseline;gap:1rem;padding:2.5rem 0 1rem;border-bottom:3px solid var(--ink); }
+.section-num { font-family:var(--font-d);font-size:3rem;color:var(--accent);line-height:1; }
+.section-title { font-family:var(--font-d);font-size:1.8rem;letter-spacing:.04em;line-height:1; }
+.section-sub { font-family:var(--font-m);font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:var(--muted);margin-left:auto; }
+
+/* Principle */
+.principle-block { background:var(--ink);color:var(--paper);padding:2rem;border:3px solid var(--ink);border-top:none;display:flex;gap:2rem;align-items:center; }
+.principle-quote { font-family:var(--font-d);font-size:clamp(1.8rem,4vw,3rem);line-height:1.05;color:var(--accent);flex:0 0 auto;max-width:280px; }
+.principle-body { font-size:14px;color:#bbb;line-height:1.65; }
+
+/* Awareness grid */
+.awareness-grid { display:grid;grid-template-columns:repeat(4,1fr);border:3px solid var(--ink);border-top:none; }
+.aw-cell { padding:1.25rem 1rem;border-right:3px solid var(--ink); }
+.aw-cell:last-child { border-right:none; }
+.aw-num { font-family:var(--font-d);font-size:2.5rem;color:var(--accent);line-height:1;margin-bottom:.25rem; }
+.aw-title { font-size:12px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;margin-bottom:.4rem; }
+.aw-body { font-size:12.5px;color:var(--muted);line-height:1.5; }
+
+/* Pillars */
+.pillars { display:grid;grid-template-columns:repeat(3,1fr);border:3px solid var(--ink);border-top:none; }
+.pillar { padding:1.5rem;border-right:3px solid var(--ink); }
+.pillar:last-child { border-right:none; }
+.pillar-bg { background:var(--ink); }
+.pillar-num { font-family:var(--font-d);font-size:3rem;line-height:1;color:var(--accent);margin-bottom:.25rem; }
+.pillar-name { font-size:11px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;margin-bottom:.5rem; }
+.pillar-body { font-size:13px;line-height:1.55; }
+.pillar-bg .pillar-name { color:#aaa; }
+.pillar-bg .pillar-body { color:#ccc; }
+
+/* Eskalation */
+.esc-table { border:3px solid var(--ink);border-top:none; }
+.esc-row { display:grid;grid-template-columns:56px 120px 1fr 1fr;border-bottom:2px solid var(--ink); }
+.esc-row:last-child { border-bottom:none; }
+.esc-num { font-family:var(--font-d);font-size:2rem;display:flex;align-items:center;justify-content:center;border-right:3px solid var(--ink);padding:1rem 0; }
+.esc-stufe { font-size:11px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;display:flex;align-items:center;padding:0 1rem;border-right:2px solid var(--ink); }
+.esc-signals,.esc-action { padding:1rem 1.1rem; }
+.esc-signals { border-right:2px solid var(--ink); }
+.esc-col-label { font-size:10px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--muted);margin-bottom:.4rem; }
+.esc-list { list-style:none; }
+.esc-list li { font-size:12.5px;line-height:1.5;padding:.15rem 0;color:var(--muted);display:flex;gap:.4rem; }
+.esc-list li::before { content:"—";flex-shrink:0; }
+.s-gruen { background:var(--green-bg); } .s-gruen .esc-num,.s-gruen .esc-stufe { color:var(--green-text); }
+.s-gelb  { background:var(--yellow-bg); } .s-gelb  .esc-num,.s-gelb  .esc-stufe { color:var(--yellow-text); }
+.s-orange{ background:var(--orange-bg); } .s-orange .esc-num,.s-orange .esc-stufe { color:var(--orange-text); }
+.s-rot   { background:var(--red-bg); }   .s-rot   .esc-num,.s-rot   .esc-stufe { color:var(--red-text); }
+
+/* Do/Dont */
+.do-dont { display:grid;grid-template-columns:1fr 1fr;border:3px solid var(--ink);border-top:none; }
+.do-col { padding:1.25rem 1.5rem;background:#e8f5e8;border-right:3px solid var(--ink); }
+.dont-col { padding:1.25rem 1.5rem;background:#f8e8e8; }
+.dd-label { font-size:11px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;margin-bottom:.75rem; }
+.do-col .dd-label { color:#1a5c1a; } .dont-col .dd-label { color:#7a1a1a; }
+.dd-list { list-style:none; }
+.dd-list li { font-size:13px;line-height:1.5;padding:.35rem 0;border-top:1px solid rgba(0,0,0,.08);color:#3a3a3a;display:flex;gap:.5rem;align-items:flex-start; }
+.do-col .dd-list li::before { content:"✓";font-weight:700;color:#1a6c1a;flex-shrink:0; }
+.dont-col .dd-list li::before { content:"✗";font-weight:700;color:#9a1a1a;flex-shrink:0; }
+
+/* Phrases */
+.phrases { border:3px solid var(--ink);border-top:none; }
+.phrase-row { display:grid;grid-template-columns:44px 1fr;border-bottom:2px solid var(--ink);align-items:stretch; }
+.phrase-row:last-child { border-bottom:none; }
+.phrase-tag { background:var(--accent);color:var(--ink);font-family:var(--font-m);font-size:9px;font-weight:500;letter-spacing:.1em;text-transform:uppercase;writing-mode:vertical-rl;display:flex;align-items:center;justify-content:center;border-right:3px solid var(--ink);padding:.5rem 0; }
+.phrase-content { padding:.9rem 1.25rem; }
+.phrase-main { font-size:14px;font-weight:700;font-style:italic;margin-bottom:.3rem;color:var(--ink); }
+.phrase-why { font-size:12px;color:var(--muted);line-height:1.5; }
+
+/* Voice grid */
+.voice-grid { display:grid;grid-template-columns:repeat(2,1fr);border:3px solid var(--ink);border-top:none; }
+.vcard { padding:1.25rem 1.5rem;border-right:3px solid var(--ink);border-bottom:3px solid var(--ink); }
+.vcard:nth-child(2n) { border-right:none; }
+.vcard:nth-child(3),.vcard:nth-child(4) { border-bottom:none; }
+.vcard-title { font-size:11px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;margin-bottom:.4rem;color:var(--muted); }
+.vcard-body { font-size:13px;line-height:1.55; }
+
+/* Body grid */
+.body-grid { display:grid;grid-template-columns:repeat(3,1fr);border:3px solid var(--ink);border-top:none; }
+.bc { padding:1.25rem 1.3rem;border-right:3px solid var(--ink); }
+.bc:last-child,.bc:nth-child(3) { border-right:none; }
+.bc:nth-child(1),.bc:nth-child(2),.bc:nth-child(3) { border-bottom:3px solid var(--ink); }
+.bc-icon { width:40px;height:40px;background:var(--ink);margin-bottom:.75rem;display:flex;align-items:center;justify-content:center; }
+.bc-icon svg { width:22px;height:22px;fill:var(--accent); }
+.bc-title { font-size:12px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;margin-bottom:.4rem; }
+.bc-body { font-size:12.5px;line-height:1.55;color:var(--muted); }
+
+/* Emergency */
+.emergency-block { background:#1a0808;border:4px solid #b02020;border-top:none;padding:1.75rem 2rem;display:grid;grid-template-columns:1fr 1fr;gap:2rem; }
+.em-col-title { font-family:var(--font-m);font-size:10px;letter-spacing:.15em;text-transform:uppercase;color:#b02020;margin-bottom:.75rem; }
+.em-list { list-style:none; }
+.em-list li { font-size:13px;line-height:1.55;padding:.3rem 0;border-top:1px solid rgba(255,255,255,.08);color:#ddd;display:flex;gap:.5rem; }
+.em-list li::before { content:"→";color:#e84a4a;flex-shrink:0;font-weight:700; }
+.notruf-block { grid-column:1/-1;border-top:1px solid #b02020;padding-top:1.25rem;display:flex;gap:2rem; }
+.notruf-num { font-family:var(--font-d);font-size:3rem;color:#e84a4a;line-height:1; }
+.notruf-label { font-family:var(--font-m);font-size:10px;letter-spacing:.12em;text-transform:uppercase;color:#b02020;margin-bottom:.15rem; }
+.notruf-desc { font-size:12px;color:#888; }
+
+/* Psy */
+.psy-grid { display:grid;grid-template-columns:repeat(3,1fr);border:3px solid var(--ink);border-top:none; }
+.psy-cell { padding:1.25rem 1.3rem;border-right:3px solid var(--ink); }
+.psy-cell:last-child { border-right:none; }
+.psy-num { font-family:var(--font-d);font-size:2.5rem;color:var(--accent);line-height:1;margin-bottom:.15rem; }
+.psy-title { font-size:12px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;margin-bottom:.45rem; }
+.psy-body { font-size:12.5px;line-height:1.55;color:var(--muted); }
+
+/* ══════════════════════════════════════════
+   TRAINING MODULE
+══════════════════════════════════════════ */
+.training-intro { background:var(--ink);color:var(--paper);padding:1.5rem 2rem;border:3px solid var(--ink);border-top:none; }
+.training-intro p { font-size:14px;color:#bbb;line-height:1.65; }
+.scenario-shell { border:3px solid var(--ink);border-top:none; }
+.scenario-nav { display:flex;background:#f0ebe0;border-bottom:2px solid var(--ink); }
+.sc-tab { font-family:var(--font-m);font-size:10px;letter-spacing:.12em;text-transform:uppercase;padding:.65rem 1rem;border-right:1px solid var(--ink);cursor:pointer;color:var(--muted);background:none;border-bottom:none;transition:background .15s,color .15s;flex:1;text-align:center; }
+.sc-tab.active { background:var(--accent);color:var(--ink);font-weight:500; }
+.scenario-body { padding:1.5rem 1.75rem; }
+.sc-situation { background:#fff8e8;border-left:4px solid var(--accent);padding:1rem 1.25rem;margin-bottom:1.25rem; }
+.sc-situation-label { font-family:var(--font-m);font-size:10px;letter-spacing:.14em;text-transform:uppercase;color:#9a7a00;margin-bottom:.35rem; }
+.sc-situation-text { font-size:14px;line-height:1.65;font-style:italic; }
+.sc-question { font-size:14px;font-weight:700;margin-bottom:1rem; }
+.sc-options { display:grid;grid-template-columns:1fr;gap:.5rem;margin-bottom:1rem; }
+.sc-option { background:var(--paper);border:2px solid var(--ink);padding:.75rem 1rem;cursor:pointer;font-size:13.5px;line-height:1.5;text-align:left;display:flex;gap:.75rem;align-items:flex-start;transition:background .12s;font-family:var(--font-b); }
+.sc-option:hover { background:#ede8d8; }
+.sc-option.correct { background:#d4f0d4;border-color:#1a6c1a;color:#1a3a1a; }
+.sc-option.wrong { background:#f8d4d4;border-color:#9a1a1a;color:#3a0a0a; }
+.sc-option.neutral { opacity:.5; }
+.sc-option-letter { font-family:var(--font-d);font-size:1.4rem;line-height:1;flex-shrink:0;color:var(--accent); }
+.sc-option.correct .sc-option-letter { color:#1a6c1a; }
+.sc-option.wrong .sc-option-letter { color:#9a1a1a; }
+.sc-feedback { display:none;padding:1rem 1.25rem;border:2px solid;margin-bottom:1rem;font-size:13.5px;line-height:1.6; }
+.sc-feedback.show { display:block; }
+.sc-feedback.good { border-color:#1a6c1a;background:#d4f0d4;color:#1a3a1a; }
+.sc-feedback.bad { border-color:#9a1a1a;background:#f8d4d4;color:#3a0a0a; }
+.sc-feedback strong { display:block;font-size:12px;font-family:var(--font-m);letter-spacing:.1em;text-transform:uppercase;margin-bottom:.35rem; }
+.sc-next { display:none;background:var(--ink);color:var(--accent);border:none;font-family:var(--font-d);font-size:1.1rem;letter-spacing:.08em;padding:.65rem 1.5rem;cursor:pointer;margin-top:.5rem; }
+.sc-next.show { display:inline-block; }
+.sc-progress { display:flex;gap:4px;margin-bottom:1rem; }
+.sc-dot { width:10px;height:10px;background:#ddd;border:1.5px solid #bbb; }
+.sc-dot.done-good { background:#1a6c1a;border-color:#1a6c1a; }
+.sc-dot.done-bad { background:#9a1a1a;border-color:#9a1a1a; }
+.sc-dot.current { background:var(--accent);border-color:#b89800; }
+.sc-score { font-family:var(--font-m);font-size:11px;letter-spacing:.1em;color:var(--muted);margin-left:auto;align-self:center; }
+.sc-complete { display:none;text-align:center;padding:2rem; }
+.sc-complete.show { display:block; }
+.sc-complete-num { font-family:var(--font-d);font-size:5rem;color:var(--accent);line-height:1; }
+.sc-complete-label { font-family:var(--font-m);font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:var(--muted);margin-bottom:1rem; }
+.sc-complete-msg { font-size:14px;color:var(--muted);margin-bottom:1.5rem; }
+.sc-restart { background:var(--ink);color:var(--accent);border:none;font-family:var(--font-d);font-size:1.1rem;letter-spacing:.08em;padding:.65rem 1.5rem;cursor:pointer; }
+
+/* ══════════════════════════════════════════
+   FOOTER
+══════════════════════════════════════════ */
+.footer { background:var(--ink);color:#555;border-top:6px solid var(--accent);margin-top:4rem; }
+.footer-inner { max-width:960px;margin:0 auto;padding:1.5rem 2rem;display:flex;justify-content:space-between;align-items:center;gap:1rem;flex-wrap:wrap; }
+.footer-brand { font-family:var(--font-d);font-size:1.3rem;color:var(--accent);letter-spacing:.08em; }
+.footer-text { font-family:var(--font-m);font-size:10px;letter-spacing:.08em;text-transform:uppercase;color:#555; }
+.footer-warn { font-family:var(--font-m);font-size:10px;letter-spacing:.06em;color:#444;text-align:right; }
+
+/* ══════════════════════════════════════════
+   PRINT STYLES
+══════════════════════════════════════════ */
+@media print {
+  body::before { display:none; }
+  .lang-bar,.nav,.sc-tab,.sc-options,.sc-next,.sc-restart,.training-intro { display:none !important; }
+  body { background:#fff;color:#000;font-size:11pt; }
+  .page { max-width:100%;padding:0; }
+  .masthead { -webkit-print-color-adjust:exact;print-color-adjust:exact;background:#000 !important;padding:1.5cm 1cm 1cm; }
+  .masthead-title { font-size:48pt; }
+  .qr-box { display:flex !important; }
+  .section-header { padding:12pt 0 6pt;break-after:avoid; }
+  .principle-block,.esc-table,.do-dont,.phrases,.pillars,.body-grid,.emergency-block,.psy-grid,.voice-grid,.awareness-grid { break-inside:avoid;page-break-inside:avoid; }
+  section { margin-top:16pt; }
+  .scenario-shell { display:none; }
+  a { color:inherit;text-decoration:none; }
+  @page { size:A4;margin:1.5cm 1.2cm 1.5cm 1.2cm; }
+}
+
+/* ══════════════════════════════════════════
+   RESPONSIVE
+══════════════════════════════════════════ */
+@media(max-width:700px){
+  .masthead-inner { grid-template-columns:1fr; }
+  .masthead-right { flex-direction:row;align-items:center; }
+  .awareness-grid { grid-template-columns:1fr 1fr; }
+  .esc-row { grid-template-columns:44px 90px 1fr; }
+  .esc-action { display:none; }
+  .pillars { grid-template-columns:1fr; }
+  .pillar { border-right:none;border-bottom:3px solid var(--ink); }
+  .pillar:last-child { border-bottom:none; }
+  .do-dont { grid-template-columns:1fr; }
+  .do-col { border-right:none;border-bottom:3px solid var(--ink); }
+  .body-grid { grid-template-columns:1fr 1fr; }
+  .psy-grid { grid-template-columns:1fr; }
+  .psy-cell { border-right:none;border-bottom:3px solid var(--ink); }
+  .psy-cell:last-child { border-bottom:none; }
+  .emergency-block { grid-template-columns:1fr; }
+  .voice-grid { grid-template-columns:1fr; }
+  .vcard { border-right:none; }
+}
+</style>
+</head>
+<body>
+
+<!-- LANG BAR -->
+<div class="lang-bar">
+  <div class="lang-bar-inner">
+    <button class="lang-btn active" onclick="setLang('de')">DE</button>
+    <button class="lang-btn" onclick="setLang('en')">EN</button>
+    <button class="lang-btn" onclick="setLang('tr')">TR</button>
+    <button class="lang-btn" onclick="setLang('fr')">FR</button>
+  </div>
+</div>
+
+<!-- ══ MASTHEAD ══ -->
+<header class="masthead">
+  <div class="masthead-inner">
+    <div>
+      <p class="masthead-label" id="lbl-edition">Praxishandbuch · Ausgabe 2025</p>
+      <h1 class="masthead-title" id="lbl-hero1">SICHER<br><em id="lbl-hero2">BLEIBEN.</em></h1>
+      <p class="masthead-sub" id="lbl-sub">Praxiswissen für Konfliktvermeidung, Deeskalation und persönlichen Schutz — strukturiert, direkt, ohne Umschweife.</p>
+    </div>
+    <div class="masthead-right">
+      <div class="masthead-badge" id="lbl-badge">DE·ES·KA·LA·TION</div>
+      <div>
+        <div class="qr-box" title="QR-Code zur Online-Version">
+          <!-- Placeholder QR — replace src with generated QR for your URL -->
+          <svg viewBox="0 0 80 80" xmlns="http://www.w3.org/2000/svg">
+            <rect width="80" height="80" fill="white"/>
+            <!-- Finder TL -->
+            <rect x="4" y="4" width="22" height="22" fill="black"/><rect x="7" y="7" width="16" height="16" fill="white"/><rect x="10" y="10" width="10" height="10" fill="black"/>
+            <!-- Finder TR -->
+            <rect x="54" y="4" width="22" height="22" fill="black"/><rect x="57" y="7" width="16" height="16" fill="white"/><rect x="60" y="10" width="10" height="10" fill="black"/>
+            <!-- Finder BL -->
+            <rect x="4" y="54" width="22" height="22" fill="black"/><rect x="7" y="57" width="16" height="16" fill="white"/><rect x="10" y="60" width="10" height="10" fill="black"/>
+            <!-- Data dots (placeholder pattern) -->
+            <rect x="30" y="4"  width="4" height="4" fill="black"/>
+            <rect x="36" y="4"  width="4" height="4" fill="black"/>
+            <rect x="42" y="4"  width="4" height="4" fill="black"/>
+            <rect x="30" y="10" width="4" height="4" fill="black"/>
+            <rect x="42" y="10" width="4" height="4" fill="black"/>
+            <rect x="36" y="16" width="4" height="4" fill="black"/>
+            <rect x="30" y="22" width="4" height="4" fill="black"/>
+            <rect x="36" y="22" width="4" height="4" fill="black"/>
+            <rect x="4"  y="30" width="4" height="4" fill="black"/>
+            <rect x="10" y="30" width="4" height="4" fill="black"/>
+            <rect x="22" y="30" width="4" height="4" fill="black"/>
+            <rect x="30" y="30" width="4" height="4" fill="black"/>
+            <rect x="42" y="30" width="4" height="4" fill="black"/>
+            <rect x="54" y="30" width="4" height="4" fill="black"/>
+            <rect x="60" y="30" width="4" height="4" fill="black"/>
+            <rect x="72" y="30" width="4" height="4" fill="black"/>
+            <rect x="4"  y="36" width="4" height="4" fill="black"/>
+            <rect x="16" y="36" width="4" height="4" fill="black"/>
+            <rect x="30" y="36" width="4" height="4" fill="black"/>
+            <rect x="36" y="36" width="4" height="4" fill="black"/>
+            <rect x="48" y="36" width="4" height="4" fill="black"/>
+            <rect x="60" y="36" width="4" height="4" fill="black"/>
+            <rect x="72" y="36" width="4" height="4" fill="black"/>
+            <rect x="4"  y="42" width="4" height="4" fill="black"/>
+            <rect x="22" y="42" width="4" height="4" fill="black"/>
+            <rect x="36" y="42" width="4" height="4" fill="black"/>
+            <rect x="48" y="42" width="4" height="4" fill="black"/>
+            <rect x="66" y="42" width="4" height="4" fill="black"/>
+            <rect x="30" y="48" width="4" height="4" fill="black"/>
+            <rect x="42" y="48" width="4" height="4" fill="black"/>
+            <rect x="54" y="48" width="4" height="4" fill="black"/>
+            <rect x="66" y="48" width="4" height="4" fill="black"/>
+            <rect x="72" y="48" width="4" height="4" fill="black"/>
+            <rect x="30" y="54" width="4" height="4" fill="black"/>
+            <rect x="42" y="60" width="4" height="4" fill="black"/>
+            <rect x="54" y="54" width="4" height="4" fill="black"/>
+            <rect x="60" y="60" width="4" height="4" fill="black"/>
+            <rect x="72" y="54" width="4" height="4" fill="black"/>
+            <rect x="36" y="66" width="4" height="4" fill="black"/>
+            <rect x="48" y="66" width="4" height="4" fill="black"/>
+            <rect x="60" y="72" width="4" height="4" fill="black"/>
+            <rect x="72" y="66" width="4" height="4" fill="black"/>
+            <rect x="30" y="72" width="4" height="4" fill="black"/>
+            <rect x="42" y="72" width="4" height="4" fill="black"/>
+            <rect x="54" y="72" width="4" height="4" fill="black"/>
+            <rect x="72" y="72" width="4" height="4" fill="black"/>
+            <!-- URL placeholder text -->
+            <text x="40" y="43" text-anchor="middle" font-size="5" fill="#e8c84a" font-family="monospace">PLATZHALTER</text>
+          </svg>
+        </div>
+        <div class="qr-label" id="lbl-qr">Online-Version</div>
+      </div>
+    </div>
+  </div>
+</header>
+
+<nav class="nav" id="main-nav">
+  <div class="nav-inner" id="nav-links"></div>
+</nav>
+
+<!-- ══ MAIN CONTENT ══ -->
+<main class="page" id="main-content"></main>
+
+<!-- ══ FOOTER ══ -->
+<footer class="footer">
+  <div class="footer-inner">
+    <div class="footer-brand" id="ft-brand">SICHER BLEIBEN.</div>
+    <div class="footer-text" id="ft-text">Praxishandbuch · 2025</div>
+    <div class="footer-warn" id="ft-warn">Kein Ersatz für professionelles Training.<br>Bei Gefahr: Notruf 110 / 112</div>
+  </div>
+</footer>
+
+<script>
+/* ═══════════════════════════════════
+   CONTENT DATABASE (4 languages)
+═══════════════════════════════════ */
+const CONTENT = {
+de: {
+  edition:"Praxishandbuch · Ausgabe 2025",
+  hero1:"SICHER", hero2:"BLEIBEN.",
+  sub:"Praxiswissen für Konfliktvermeidung, Deeskalation und persönlichen Schutz — strukturiert, direkt, ohne Umschweife.",
+  badge:"DE·ES·KA·LA·TION", qr:"Online-Version",
+  nav:["01 Grundprinzip","02 Awareness","03 Eskalation","04 Deeskalation","05 Körper","06 Notfall","07 Psycho","08 Training"],
+  navHrefs:["grundprinzip","awareness","eskalation","deeskalation","koerper","notfall","psycho","training"],
+  brand:"SICHER BLEIBEN.",
+  footer_text:"Praxishandbuch · 2025",
+  footer_warn:"Kein Ersatz für professionelles Training.<br>Bei Gefahr: Notruf 110 / 112",
+  sections:[
+    { id:"grundprinzip", num:"01", title:"Grundprinzip", sub:"Das Wichtigste zuerst",
+      type:"principle",
+      quote:"Flucht schlägt jeden Kampf.",
+      body:"Wer weggeht, verliert nichts. Körperliche Auseinandersetzungen enden selten ohne Konsequenzen — für alle Beteiligten. Jede erfolgreiche Deeskalation ist ein vollständiger Sieg. Selbstschutz bedeutet nicht Konfrontation, sondern die Fähigkeit, Situationen frühzeitig zu erkennen und sicher zu verlassen.<br><br>Sprechen schützt. Bewusstsein schützt. Abstand schützt. Körperkraft ist das letzte Mittel.",
+      grid:[["01","Erkennen","Situationen früh lesen, bevor sie eskalieren."],["02","Vermeiden","Wege wählen, die Risiko minimieren."],["03","Deeskalieren","Spannung verbal abbauen, Raum schaffen."],["04","Schützen","Wenn alles andere nicht greift: Flucht, Schutz, Ruf."]]
+    },
+    { id:"awareness", num:"02", title:"Situationsbewusstsein", sub:"Awareness vor allem",
+      type:"pillars",
+      items:[
+        {dark:true, num:"A", name:"Ausgänge kennen", body:"In jedem neuen Raum: Wo sind die Ausgänge? Welche Route ist frei? Nie mit dem Rücken zur einzigen Tür stehen."},
+        {dark:false, num:"B", name:"Bauchgefühl ernst nehmen", body:"Das Unbehagen entsteht oft vor dem bewussten Verstand. Wenn etwas falsch fühlt, ist es oft falsch. Nicht rationalisieren — reagieren."},
+        {dark:false, num:"C", name:"Ablenkung reduzieren", body:"Handy weg in fremder Umgebung. Kopfhörer aus. Aufmerksamkeit ist die wichtigste Ressource — und die am meisten verschenkte."}
+      ]
+    },
+    { id:"eskalation", num:"03", title:"Eskalationsstufen", sub:"Vier-Stufen-Modell",
+      type:"eskalation",
+      rows:[
+        { cls:"s-gruen", num:"1", stufe:"Grün\nEntspannt", signals:["Offene, entspannte Körperhaltung","Normales Gesprächstempo","Kein Anzeichen von Anspannung"], action:["Entspannt und wachsam bleiben","Ausgänge im Blick","Freundlich, offen"] },
+        { cls:"s-gelb",  num:"2", stufe:"Gelb\nAnspannung", signals:["Erhöhtes Sprechtempo","Kieferspannung, verschränkte Arme","Kurze, abgehackte Antworten"], action:["Stimme ruhiger und langsamer","Abstand auf mind. 1,5 m erhöhen","Seitlicher Stand einnehmen"] },
+        { cls:"s-orange",num:"3", stufe:"Orange\nAggression", signals:["Schreien, Beschimpfungen","Drohgebärden, invasive Nähe","Umherschauen nach Gegenständen"], action:["Fluchtroute mental planen","Hände offen und sichtbar","Dritte Personen einbeziehen"] },
+        { cls:"s-rot",   num:"4", stufe:"Rot\nBedrohung", signals:["Geballte Fäuste, Hinlangen","Körper in Angriffsposition","Waffe sichtbar oder angedroht"], action:["Flucht — sofort, wenn möglich","Laut HILFE rufen","110 / 112 so schnell wie möglich"] }
+      ],
+      sigLabel:"Signale", actLabel:"Deine Reaktion"
+    },
+    { id:"deeskalation", num:"04", title:"Verbale Deeskalation", sub:"Sprache als Werkzeug",
+      type:"deeskalation",
+      pillars:[
+        {dark:true,num:"01",name:"Stimme",body:"Tief, ruhig, langsam — ca. 20% langsamer als normal. Nicht flüstern. Klarheit signalisiert Kontrolle, nicht Angst."},
+        {dark:true,num:"02",name:"Körper",body:"Offene Hände, seitlicher Stand, leicht gesenkte Schultern. Kein Starren, kein Zeigen mit dem Finger."},
+        {dark:true,num:"03",name:"Sprache",body:"Kurze Sätze, keine Vorwürfe. Kein Recht-haben-Wollen. Brücken bauen, nicht Mauern errichten."}
+      ],
+      doList:["„Ich verstehe, dass Sie gerade wütend sind."","Gefühle benennen ohne zu werten","Pausen zulassen — Stille ist keine Schwäche","Namen nutzen, wenn bekannt","„Wir können das gemeinsam lösen."","Eigene Ruhe als Anker setzen","Einen konkreten Ausweg anbieten"],
+      dontList:["„Beruhigen Sie sich!" — wirkt bevormundend","Befehle geben oder offen drohen","Unterbrechen oder ins Wort fallen","Witze oder Sarkasmus in Spannung","„Sie haben das angefangen…"","Körper direkt gegenüberstellen","Lauter werden als die andere Person"],
+      doLabel:"Das funktioniert", dontLabel:"Das eskaliert weiter",
+      phrases:[
+        {tag:"Empathie",main:"„Ich sehe, dass Sie sich nicht gehört fühlen."",why:"Anerkennt die Emotion ohne Recht zu geben. Baut Brücke ohne Kapitulation."},
+        {tag:"Kontrolle",main:"„Ich bin hier, um zu helfen — was brauchen Sie gerade?"",why:"Verlagert den Fokus auf Lösung. Gibt der Person Handlungsmöglichkeit zurück."},
+        {tag:"Grenze",main:"„Ich bin bereit, das zu besprechen — aber nicht so."",why:"Setzt Grenze klar ohne zu eskalieren. Keine Entschuldigung, kein Vorwurf."},
+        {tag:"Pause",main:"„Lassen Sie uns kurz Pause machen und dann weitersprechen."",why:"Unterbricht den Eskalationszyklus. Gibt beiden Seiten Raum."},
+        {tag:"Rückzug",main:"„Ich verlasse jetzt die Situation — das ist keine Ablehnung."",why:"Erklärt den Rückzug ohne Provokation."}
+      ],
+      vcards:[
+        {t:"Sprechgeschwindigkeit",b:"Bewusst verlangsamen — ca. 20% langsamer als normal. Schnelles Sprechen spiegelt Aufregung zurück."},
+        {t:"Lautstärke",b:"Nie lauter werden als die andere Person. Leiser werden — das zwingt zum Zuhören."},
+        {t:"Tonfall",b:"Gleichmäßig, tief, sachlich. Kein Flehen, keine Schärfe. Die Stimme als Anker."},
+        {t:"Schweigen",b:"3–5 Sekunden Pause nach einer harten Aussage sind normal. Stille lässt die Person ankommen."}
+      ]
+    },
+    { id:"koerper", num:"05", title:"Körperhaltung", sub:"Nonverbale Signale",
+      type:"body",
+      items:[
+        {title:"Offene Hände",body:"Handflächen sichtbar und nach vorne — signalisiert keine versteckte Absicht. Nie in die Hüften stemmen."},
+        {title:"Seitlicher Stand",body:"Nicht frontal gegenüberstehen. 45-Grad-Winkel reduziert wahrgenommene Bedrohung auf beiden Seiten."},
+        {title:"Augenkontakt",body:"Halten — aber nicht fixieren. Kurze natürliche Abwendungen sind normal. Starrer Blick eskaliert."},
+        {title:"Abstand",body:"Mindestens 1,5 m in angespannter Situation. Abstand = Zeit = Optionen."},
+        {title:"Schultern",body:"Leicht gesenkt, nicht hochgezogen. Hochgezogene Schultern signalisieren Angst oder Aggression."},
+        {title:"Keine Gesten",body:"Kein Zeigen mit dem Finger. Keine ausfahrenden Armbewegungen. Kontrollierte, kleine Gesten beruhigen."}
+      ]
+    },
+    { id:"notfall", num:"06", title:"Physischer Notfall", sub:"Wenn Flucht unmöglich ist",
+      type:"notfall",
+      sofort:["Laut HILFE rufen — Zeugen aktivieren, Täter exponieren","Schutzhaltung: Kinn runter, Arme vor Kopf, Ellbogen vorne","Weiche Zonen schützen: Schläfen, Nacken, Bauch","Abstand durch Raumnutzung — Möbel, Hindernisse","Nächste Chance zur Flucht sofort nutzen"],
+      danach:["Situation sofort dokumentieren (Fotos, Notizen)","Zeugen identifizieren und Daten notieren","Anzeige erstatten — auch bei kleinen Vorfällen","Vertrauensperson einbeziehen","Professionelle Hilfe bei Trauma ist keine Schwäche"],
+      sofortLabel:"Sofortmaßnahmen", danachLabel:"Danach",
+      emergency:[{label:"Polizei",num:"110",desc:"Deutschlandweit · kostenlos"},{label:"Notruf",num:"112",desc:"EU-weit · kostenlos"}],
+      extra:"WEISSER RING\n116 006\nOpferhilfe · Mo–Fr 7–21 Uhr"
+    },
+    { id:"psycho", num:"07", title:"Psychologischer Schutz", sub:"Grenzen · Manipulation · Nachsorge",
+      type:"psy",
+      items:[
+        {num:"A",title:"Grenzen setzen",body:"Klar und ruhig: „Das ist keine Option für mich." Keine Entschuldigung nötig. Eine Grenze ist eine Aussage, kein Angriff."},
+        {num:"B",title:"Manipulation erkennen",body:"Schuld, Druck, Gaslighting — benennen statt eingehen. Das Gespräch beenden ist immer eine legitime Option."},
+        {num:"C",title:"Nach einem Vorfall",body:"Situation dokumentieren. Vertrauensperson einbeziehen. Professionelle Hilfe bei anhaltendem Stress ist Konsequenz, keine Schwäche."}
+      ]
+    },
+    { id:"training", num:"08", title:"Trainingsszenarien", sub:"Interaktive Übungen",
+      type:"training",
+      intro:"Sechs realistische Situationen. Wähle die beste Reaktion — direkt nach der Auswahl siehst du, warum sie funktioniert oder nicht.",
+      scenarios:[
+        { situation:"Du stehst an der Supermarktkasse. Eine Person hinter dir spricht dich aggressiv an, weil du angeblich ihren Platz weggenommen hast. Sie wird lauter.",
+          question:"Was machst du als erstes?",
+          options:["Laut zurückschreien, um Stärke zu zeigen.","Ruhig, langsam und mit leiser Stimme antworten: „Ich verstehe, dass Sie das stört."","Sofort weggehen ohne ein Wort.","Die Person ignorieren und wegschauen."],
+          correct:1,
+          feedback:["Falsch. Lautstärke eskaliert die Situation — du spiegelst die Aggression zurück und verschärfst die Spannung.","Richtig! Ruhige, tiefe Stimme ist das stärkste Deeskalationsmittel. Du signalisierst Kontrolle ohne Konfrontation.","Möglich, aber ohne Kommunikation kann die Person dein Schweigen als Provokation interpretieren.","Ignorieren kann als Respektlosigkeit wirken und die Situation verschlimmern."]
+        },
+        { situation:"Du gehst nachts durch eine schlecht beleuchtete Straße. Eine unbekannte Person folgt dir seit zwei Straßenecken.",
+          question:"Welche Maßnahme ist die sinnvollste?",
+          options:["Stehen bleiben und die Person direkt konfrontieren.","Tempo erhöhen, in ein belebtes Geschäft oder Restaurant gehen, Notruf wählen falls nötig.","In eine dunkle Seitenstraße abbiegen um die Person abzuhängen.","Weiterlaufen und so tun als ob nichts wäre."],
+          correct:1,
+          feedback:["Falsch. Konfrontation in dieser Situation ist unnötig riskant — du weißt nichts über die Person.","Richtig! Belebte Orte sind sicherer. Tempo erhöhen zeigt, dass du aufmerksam bist. Notruf im Zweifel immer.","Falsch. Dunkle Seitenstraßen reduzieren Zeugen und Fluchtwege — das Gegenteil von sicher.","Falsch. Ignorieren kann dazu führen, dass du weiter in Richtung Gefahr läufst."]
+        },
+        { situation:"Eine Kollegin spricht dich nach der Arbeit an und macht dir Vorwürfe zu einem Projekt. Sie wird zunehmend laut und persönlich.",
+          question:"Wie setzt du eine Grenze ohne die Situation zu eskalieren?",
+          options:["Genauso laut zurückreden und deine Sicht klarstellen.","Ruhig sagen: „Ich bin bereit, das zu besprechen — aber nicht in diesem Ton."","Sofort das Gespräch abbrechen und weggehen.","Alles zugeben um den Konflikt zu beenden."],
+          correct:1,
+          feedback:["Falsch. Gleiches Tempo und Lautstärke verstärkt die Eskalation — kein Ende in Sicht.","Richtig! Du setzt eine klare Grenze, bleibst gesprächsbereit und signalisierst Selbstrespekt — ohne Vorwurf.","Möglich als letzter Schritt, aber ohne Kommunikation löst sich nichts.","Falsch. Falsche Kapitulation löst keine Konflikte — sie verschiebt sie nur."]
+        },
+        { situation:"Jemand auf der Straße fordert laut dein Handy. Du bist allein und siehst keine anderen Personen.",
+          question:"Was ist die richtige Priorität?",
+          options:["Das Handy festhalten und den Angreifer zur Rede stellen.","Das Handy hinwerfen, wegrennen, laut HILFE rufen.","Verhandeln und Zeit schinden.","Schutzhaltung einnehmen und kämpfen."],
+          correct:1,
+          feedback:["Falsch. Ein Gegenstand ist niemals mehr wert als deine körperliche Unversehrtheit.","Richtig! Material ist ersetzbar, deine Gesundheit nicht. Wegrennen und Lärm erzeugen ist die sicherste Option.","Verhandeln birgt das Risiko, dass du in Reichweite bleibst — erst Abstand, dann alles andere.","Kampf ist das letzte Mittel — nur wenn Flucht absolut unmöglich ist."]
+        },
+        { situation:"Beim Sport siehst du, wie zwei Personen in einen verbalen Streit geraten, der sich steigert. Einer der beiden schaut sich bereits nach Gegenständen um.",
+          question:"Was tust du als Unbeteiligter?",
+          options:["Dich direkt einmischen und zwischen die Personen stellen.","Laut und klar sagen „Hey, ich rufe jetzt die Polizei!" und Notruf 110 wählen.","Wegschauen und weitermachen.","Einen der Beteiligten anfeuern."],
+          correct:1,
+          feedback:["Falsch. Als Unbeteiligter riskierst du selbst Opfer zu werden wenn du körperlich eingreifst.","Richtig! Laut Ankündigen exponiert den Täter vor Zeugen. Die Polizei einzuschalten ist immer die richtige Reaktion.","Falsch. Zuschauen macht dich zum Teil des Problems — Zeugen können Leben retten.","Falsch. Anfeuern eskaliert die Situation und macht dich mitverantwortlich."]
+        },
+        { situation:"Jemand in deinem Umfeld redet schlecht über dich gegenüber anderen und verdreht Fakten (Gaslighting).",
+          question:"Wie schützt du dich psychologisch?",
+          options:["Öffentlich zurückschlagen und die Person bloßstellen.","Fakten dokumentieren, mit einer Vertrauensperson sprechen und klare Grenzen kommunizieren.","Alles ignorieren und hoffen, dass es aufhört.","Dich bei der Person entschuldigen um den Frieden zu wahren."],
+          correct:1,
+          feedback:["Falsch. Öffentliche Konfrontation ohne Belege kann dich schlechter dastehen lassen.","Richtig! Dokumentation schützt dich. Vertrauenspersonen bieten Perspektive. Grenzen setzen unterbricht das Muster.","Ignorieren lässt Gaslighting weiterlaufen und kann langfristig deine Wahrnehmung verunsichern.","Falsch. Eine Entschuldigung für etwas das du nicht getan hast bestätigt das manipulative Narrativ."]
+        }
+      ],
+      scenarioLabel:"Szenario", questionLabel:"Frage", correctLabel:"Richtig!", wrongLabel:"Nicht optimal.",
+      nextLabel:"Weiter →", restartLabel:"Neu starten",
+      completeLabel:"Abgeschlossen", completeMsgs:["Ausgezeichnet — alle Szenarien richtig.","Sehr gut — fast perfekt.","Gut — noch Verbesserungspotenzial.","Weiterüben — die Szenarien nochmal durchgehen."]
+    }
+  ]
+},
+en: {
+  edition:"Practice Guide · 2025",
+  hero1:"STAY", hero2:"SAFE.",
+  sub:"Practical knowledge for conflict avoidance, de-escalation and personal protection — structured, direct, no detours.",
+  badge:"DE·ES·CA·LA·TION", qr:"Online version",
+  nav:["01 Principle","02 Awareness","03 Escalation","04 De-escalation","05 Body","06 Emergency","07 Psychology","08 Training"],
+  navHrefs:["grundprinzip","awareness","eskalation","deeskalation","koerper","notfall","psycho","training"],
+  brand:"STAY SAFE.",
+  footer_text:"Practice Guide · 2025",
+  footer_warn:"Not a substitute for professional training.<br>Emergency: 110 / 112",
+  sections:[
+    { id:"grundprinzip",num:"01",title:"Core Principle",sub:"Most important first",type:"principle",
+      quote:"Retreat beats every fight.",
+      body:"Walking away costs nothing. Physical confrontations rarely end without consequences — for everyone involved. Every successful de-escalation is a complete victory.<br><br>Speaking protects. Awareness protects. Distance protects. Physical force is the last resort, not the first.",
+      grid:[["01","Recognise","Read situations early before they escalate."],["02","Avoid","Choose routes that minimise risk."],["03","De-escalate","Reduce tension verbally, create space."],["04","Protect","When all else fails: flee, shield, call."]]
+    },
+    { id:"awareness",num:"02",title:"Situational Awareness",sub:"Awareness above all",type:"pillars",
+      items:[
+        {dark:true,num:"A",name:"Know the exits",body:"In every new room: where are the exits? Which route is clear? Never stand with your back to the only door."},
+        {dark:false,num:"B",name:"Trust your gut",body:"Discomfort often arises before conscious thought. If something feels wrong, it often is. Don't rationalise — react."},
+        {dark:false,num:"C",name:"Reduce distractions",body:"Phone away in unfamiliar environments. Headphones out. Attention is your most important resource."}
+      ]
+    },
+    { id:"eskalation",num:"03",title:"Escalation Levels",sub:"Four-level model",type:"eskalation",
+      rows:[
+        {cls:"s-gruen",num:"1",stufe:"Green\nCalm",signals:["Open, relaxed body language","Normal speech tempo","No signs of tension"],action:["Stay relaxed and alert","Keep exits in sight","Friendly and open"]},
+        {cls:"s-gelb",num:"2",stufe:"Yellow\nTension",signals:["Increased speech tempo","Jaw tension, crossed arms","Short, clipped replies"],action:["Speak slower and calmer","Increase distance to 1.5 m","Take a side-on stance"]},
+        {cls:"s-orange",num:"3",stufe:"Orange\nAggression",signals:["Shouting, insults","Threatening gestures, invasive proximity","Looking around for objects"],action:["Plan exit route mentally","Keep hands open and visible","Involve third parties"]},
+        {cls:"s-rot",num:"4",stufe:"Red\nThreat",signals:["Clenched fists, reaching out","Body in attack position","Weapon visible or threatened"],action:["Flee — immediately if possible","Shout HELP loudly","Call 110 / 112 as soon as possible"]}
+      ],
+      sigLabel:"Signals",actLabel:"Your reaction"
+    },
+    { id:"deeskalation",num:"04",title:"Verbal De-escalation",sub:"Language as a tool",type:"deeskalation",
+      pillars:[
+        {dark:true,num:"01",name:"Voice",body:"Deep, calm, slow — about 20% slower than normal. Don't whisper. Clarity signals control, not fear."},
+        {dark:true,num:"02",name:"Body",body:"Open hands, side-on stance, slightly lowered shoulders. No staring, no pointing."},
+        {dark:true,num:"03",name:"Language",body:"Short sentences, no blame. Don't try to be right. Build bridges, not walls."}
+      ],
+      doList:["'I understand you're angry right now.'","Name feelings without judging","Allow pauses — silence is not weakness","Use names if known","'We can solve this together.'","Set your own calm as an anchor","Offer a concrete way out"],
+      dontList:["'Calm down!' — sounds patronising","Give commands or openly threaten","Interrupt or talk over someone","Jokes or sarcasm under tension","'You started this…'","Stand directly opposite","Speak louder than the other person"],
+      doLabel:"What works",dontLabel:"What escalates",
+      phrases:[
+        {tag:"Empathy",main:"'I can see you feel unheard.'",why:"Acknowledges the emotion without conceding. Builds a bridge without capitulating."},
+        {tag:"Control",main:"'I'm here to help — what do you need right now?'",why:"Shifts focus to solution. Returns agency to the other person."},
+        {tag:"Boundary",main:"'I'm willing to discuss this — but not like this.'",why:"Sets a clear boundary without escalating. No apology, no accusation."},
+        {tag:"Pause",main:"'Let's take a short break and continue in a moment.'",why:"Interrupts the escalation cycle. Gives both sides room to breathe."},
+        {tag:"Exit",main:"'I'm leaving this situation now — it's not a rejection.'",why:"Explains the exit without provocation."}
+      ],
+      vcards:[
+        {t:"Speech speed",b:"Consciously slow down — about 20% slower. Fast speech signals nervousness and mirrors excitement back."},
+        {t:"Volume",b:"Never get louder than the other person. Speaking quieter forces them to listen."},
+        {t:"Tone",b:"Even, deep, matter-of-fact. No pleading, no sharpness. Voice as anchor."},
+        {t:"Silence",b:"3–5 second pauses after a hard statement are normal. Silence lets things land."}
+      ]
+    },
+    { id:"koerper",num:"05",title:"Body Language",sub:"Non-verbal signals",type:"body",
+      items:[
+        {title:"Open hands",body:"Palms visible and facing forward — signals no hidden intent. Never put hands on hips."},
+        {title:"Side-on stance",body:"Don't stand directly opposite. A 45° angle reduces perceived threat for both sides."},
+        {title:"Eye contact",body:"Maintain it — but don't stare. Brief natural glances away are normal. Fixed staring escalates."},
+        {title:"Distance",body:"At least 1.5 m in tense situations. Distance = time = options."},
+        {title:"Shoulders",body:"Slightly lowered, not raised. Raised shoulders signal fear or aggression."},
+        {title:"No gestures",body:"No pointing. No sweeping arm movements. Small controlled gestures calm things down."}
+      ]
+    },
+    { id:"notfall",num:"06",title:"Physical Emergency",sub:"When escape is impossible",type:"notfall",
+      sofort:["Shout HELP loudly — activate witnesses, expose the attacker","Protective stance: chin down, arms in front of head, elbows forward","Protect soft zones: temples, neck, abdomen","Use the room — furniture, obstacles","Use the next chance to escape immediately"],
+      danach:["Document the situation immediately (photos, notes)","Identify witnesses and note their details","File a police report — even for minor incidents","Involve a trusted person","Professional help after trauma is not weakness"],
+      sofortLabel:"Immediate action",danachLabel:"Afterwards",
+      emergency:[{label:"Police",num:"110",desc:"Germany · free"},{label:"Emergency",num:"112",desc:"EU-wide · free"}],
+      extra:"WHITE RING\n116 006\nVictim support · Mon–Fri 7am–9pm"
+    },
+    { id:"psycho",num:"07",title:"Psychological Protection",sub:"Boundaries · Manipulation · Aftercare",type:"psy",
+      items:[
+        {num:"A",title:"Setting boundaries",body:"Clear and calm: 'That is not an option for me.' No apology needed. A boundary is a statement, not an attack."},
+        {num:"B",title:"Recognising manipulation",body:"Guilt, pressure, gaslighting — name it, don't engage. Ending the conversation is always a legitimate option."},
+        {num:"C",title:"After an incident",body:"Document the situation. Involve a trusted person. Professional help for lasting stress is consequence, not weakness."}
+      ]
+    },
+    { id:"training",num:"08",title:"Training Scenarios",sub:"Interactive exercises",type:"training",
+      intro:"Six realistic situations. Choose the best response — you'll immediately see why it works or doesn't.",
+      scenarios:[
+        {situation:"You're at the supermarket checkout. A person behind you aggressively accuses you of taking their spot. They're getting louder.",question:"What do you do first?",options:["Shout back loudly to show strength.","Respond calmly and slowly in a quiet voice: 'I understand that bothers you.'","Leave immediately without a word.","Ignore the person and look away."],correct:1,feedback:["Wrong. Volume escalates — you mirror the aggression back and intensify the tension.","Correct! A calm, low voice is the strongest de-escalation tool. You signal control without confrontation.","Possible, but without communication the person may interpret your silence as provocation.","Ignoring can feel disrespectful and may worsen the situation."]},
+        {situation:"You're walking alone at night. An unknown person has been following you for two blocks.",question:"What's the most sensible action?",options:["Stop and confront the person directly.","Pick up the pace, enter a busy shop or restaurant, call emergency services if needed.","Turn into a dark side street to lose them.","Keep walking and act as if nothing is happening."],correct:1,feedback:["Wrong. Confrontation here is unnecessarily risky — you know nothing about the person.","Correct! Busy places are safer. Speeding up shows you're aware. When in doubt, call the emergency number.","Wrong. Dark side streets reduce witnesses and escape routes — the opposite of safe.","Wrong. Ignoring may lead you further toward danger."]},
+        {situation:"A colleague confronts you after work, making accusations about a project. She's getting increasingly loud and personal.",question:"How do you set a boundary without escalating?",options:["Match her volume and make your point clearly.","Calmly say: 'I'm willing to discuss this — but not in this tone.'","End the conversation immediately and leave.","Admit everything to end the conflict."],correct:1,feedback:["Wrong. Matching tempo and volume reinforces escalation.","Correct! You set a clear boundary, stay open to discussion and signal self-respect — without accusation.","Possible as a last step, but communication is needed eventually.","Wrong. False capitulation doesn't resolve conflict — it postpones it."]},
+        {situation:"Someone on the street loudly demands your phone. You're alone with no one else in sight.",question:"What's the right priority?",options:["Hold on to the phone and confront the attacker.","Throw the phone away, run, shout HELP loudly.","Negotiate and buy time.","Take a defensive stance and fight."],correct:1,feedback:["Wrong. No object is worth more than your physical safety.","Correct! Material things are replaceable, your health is not. Run and create noise — it's the safest option.","Negotiating keeps you in range — distance first, everything else after.","Fighting is the last resort — only if escape is truly impossible."]},
+        {situation:"At the gym you see two people in a verbal argument that's escalating. One is already looking around for objects.",question:"What do you do as a bystander?",options:["Step directly between them to intervene.","Loudly say 'I'm calling the police now!' and dial 110.","Look away and continue your workout.","Cheer one of them on."],correct:1,feedback:["Wrong. As a bystander you risk becoming a victim yourself if you physically intervene.","Correct! Announcing it loudly exposes the aggressor to witnesses. Calling the police is always the right call.","Wrong. Standing by makes you part of the problem — witnesses can save lives.","Wrong. Cheering escalates and makes you partially responsible."]},
+        {situation:"Someone in your social circle is spreading false information about you and twisting facts (gaslighting).",question:"How do you protect yourself psychologically?",options:["Strike back publicly and expose the person.","Document facts, talk to a trusted person, communicate clear boundaries.","Ignore everything and hope it stops.","Apologise to keep the peace."],correct:1,feedback:["Wrong. Public confrontation without evidence can make you look worse.","Correct! Documentation protects you. Trusted people offer perspective. Setting limits breaks the pattern.","Ignoring lets gaslighting continue and can destabilise your perception long-term.","Wrong. Apologising for something you didn't do confirms the manipulative narrative."]}
+      ],
+      scenarioLabel:"Scenario",questionLabel:"Question",correctLabel:"Correct!",wrongLabel:"Not optimal.",
+      nextLabel:"Next →",restartLabel:"Restart",
+      completeLabel:"Complete",completeMsgs:["Excellent — all scenarios correct.","Very good — almost perfect.","Good — room for improvement.","Keep practising — go through the scenarios again."]
+    }
+  ]
+},
+tr: {
+  edition:"Pratik Rehber · 2025",
+  hero1:"GÜVENLİ", hero2:"KAL.",
+  sub:"Çatışmadan kaçınma, gerilimi azaltma ve kişisel koruma için pratik bilgi — yapılandırılmış, doğrudan, söylemden uzak.",
+  badge:"GE·Rİ·Lİ·Mİ AZ·AL·T",qr:"Çevrimiçi sürüm",
+  nav:["01 Temel","02 Farkındalık","03 Eskalasyon","04 Yatıştırma","05 Beden","06 Acil","07 Psikoloji","08 Antrenman"],
+  navHrefs:["grundprinzip","awareness","eskalation","deeskalation","koerper","notfall","psycho","training"],
+  brand:"GÜVENLİ KAL.",
+  footer_text:"Pratik Rehber · 2025",
+  footer_warn:"Profesyonel eğitimin yerini tutmaz.<br>Acil: 110 / 112",
+  sections:[
+    {id:"grundprinzip",num:"01",title:"Temel İlke",sub:"En önemlisi önce",type:"principle",
+      quote:"Kaçmak her kavgayı yener.",
+      body:"Giden bir şey kaybetmez. Fiziksel çatışmalar nadiren sonuçsuz biter — herkes için. Başarılı her gerilim azaltma tam bir zaferdir.<br><br>Konuşmak korur. Farkındalık korur. Mesafe korur. Fiziksel güç son çaredir, ilk değil.",
+      grid:[["01","Tanı","Olayları tırmanmadan önce erken oku."],["02","Kaçın","Riski en aza indiren yollar seç."],["03","Yatıştır","Gerilimi sözlü olarak azalt, alan yarat."],["04","Koru","Başka çare yoksa: kaç, sakın, bağır."]]
+    },
+    {id:"awareness",num:"02",title:"Durum Farkındalığı",sub:"Her şeyden önce farkındalık",type:"pillars",
+      items:[
+        {dark:true,num:"A",name:"Çıkışları bil",body:"Her yeni odada: çıkışlar nerede? Hangi yol açık? Tek kapıya sırtını dönme."},
+        {dark:false,num:"B",name:"İçgüdüne güven",body:"Rahatsızlık çoğu zaman bilinçli düşünceden önce gelir. Bir şey yanlış hissettiriyorsa, çoğunlukla yanlıştır. Rasyonelleştirme — tepki ver."},
+        {dark:false,num:"C",name:"Dikkati dağıtma",body:"Yabancı ortamlarda telefonu kaldır. Kulaklıkları çıkar. Dikkat en önemli kaynaktır."}
+      ]
+    },
+    {id:"eskalation",num:"03",title:"Eskalasyon Seviyeleri",sub:"Dört seviyeli model",type:"eskalation",
+      rows:[
+        {cls:"s-gruen",num:"1",stufe:"Yeşil\nSakin",signals:["Açık, rahat beden dili","Normal konuşma hızı","Gerilim belirtisi yok"],action:["Rahat ve uyanık kal","Çıkışları gözde tut","Dostane ve açık"]},
+        {cls:"s-gelb",num:"2",stufe:"Sarı\nGerilim",signals:["Artan konuşma hızı","Çene gerginliği, kollar kavuşuk","Kısa, kesik yanıtlar"],action:["Daha yavaş ve sakin konuş","Mesafeyi en az 1,5 m'ye çıkar","Yan duruş al"]},
+        {cls:"s-orange",num:"3",stufe:"Turuncu\nSaldırganlık",signals:["Bağırma, hakaret","Tehdit edici hareketler, aşırı yakınlık","Etrafa eşya arar gibi bakma"],action:["Zihinsel olarak çıkış yolu planla","Elleri açık ve görünür tut","Üçüncü kişileri dahil et"]},
+        {cls:"s-rot",num:"4",stufe:"Kırmızı\nTehdit",signals:["Yumruklar sıkılmış, uzanan eller","Saldırı pozisyonunda beden","Silah görünür ya da tehdit ediliyor"],action:["Kaç — mümkünse hemen","Yüksek sesle İMDAT bağır","110 / 112'yi ara"]}
+      ],
+      sigLabel:"Sinyaller",actLabel:"Tepkin"
+    },
+    {id:"deeskalation",num:"04",title:"Sözlü Gerilim Azaltma",sub:"Araç olarak dil",type:"deeskalation",
+      pillars:[
+        {dark:true,num:"01",name:"Ses",body:"Derin, sakin, yavaş — normalden yaklaşık %20 yavaş. Fısıldama. Netlik korku değil, kontrol sinyali verir."},
+        {dark:true,num:"02",name:"Beden",body:"Açık eller, yan duruş, hafif indirilen omuzlar. Sabit bakma yok, parmakla gösterme yok."},
+        {dark:true,num:"03",name:"Dil",body:"Kısa cümleler, suçlama yok. Haklı olmaya çalışma. Duvar değil köprü kur."}
+      ],
+      doList:["'Şu an sinirlendiğinizi anlıyorum.'","Yargılamadan duyguları isimlendir","Duraklamalara izin ver — sessizlik zayıflık değil","İsim biliniyorsa kullan","'Bunu birlikte çözebiliriz.'","Kendi sakinliğini çapa olarak kullan","Somut bir çıkış yolu sun"],
+      dontList:["'Sakin olun!' — küçümseyici gelir","Emir ver ya da açıkça tehdit et","Sözünü kes ya da çak","Gerilimde şaka ya da alaycılık","'Sen başlattın…'","Doğrudan karşı karşıya dur","Karşı taraftan daha yüksek ses çıkar"],
+      doLabel:"İşe yarayan",dontLabel:"Gerilimi artıran",
+      phrases:[
+        {tag:"Empati",main:"'Kendinizi duyulmamış hissettiğinizi görüyorum.'",why:"Duyguyu, hak vermeden kabul eder. Teslim olmadan köprü kurar."},
+        {tag:"Kontrol",main:"'Yardım etmek için buradayım — şu an neye ihtiyacınız var?'",why:"Odağı çözüme kaydırır. Kişiye geri eylem alanı verir."},
+        {tag:"Sınır",main:"'Bunu tartışmaya hazırım — ama böyle değil.'",why:"Suçlama olmadan net sınır koyar."},
+        {tag:"Mola",main:"'Kısa bir mola verelim, sonra devam edelim.'",why:"Eskalasyon döngüsünü kırar."},
+        {tag:"Çekil",main:"'Bu ortamdan ayrılıyorum — bu bir ret değil.'",why:"Tahrik olmadan çıkışı açıklar."}
+      ],
+      vcards:[
+        {t:"Konuşma hızı",b:"Bilinçli olarak yavaşla — normalden %20 yavaş. Hızlı konuşmak sinirlilik sinyali verir."},
+        {t:"Ses yüksekliği",b:"Karşı taraftan asla daha yüksek sesle konuşma. Daha alçak ses dinlemeye zorlar."},
+        {t:"Ton",b:"Dengeli, derin, nesnel. Yalvarma yok, sertlik yok. Ses bir çapa olarak."},
+        {t:"Sessizlik",b:"Sert bir sözden sonra 3-5 saniyelik duraklama normaldir. Sessizlik mesajın yerleşmesini sağlar."}
+      ]
+    },
+    {id:"koerper",num:"05",title:"Beden Dili",sub:"Sözsüz sinyaller",type:"body",
+      items:[
+        {title:"Açık eller",body:"Avuçlar görünür ve öne dönük — gizli niyet olmadığını gösterir."},
+        {title:"Yan duruş",body:"Doğrudan karşı karşıya durma. 45° açı her iki taraftaki tehdit algısını azaltır."},
+        {title:"Göz teması",body:"Sürdür — ama sabit bakma. Kısa doğal kaçışlar normaldir."},
+        {title:"Mesafe",body:"Gergin durumlarda en az 1,5 m. Mesafe = zaman = seçenekler."},
+        {title:"Omuzlar",body:"Hafifçe indirilmiş, kaldırılmamış. Kaldırılan omuzlar korku ya da saldırganlık sinyali verir."},
+        {title:"Jest yapma",body:"Parmakla gösterme yok. Geniş kol hareketleri yok. Küçük, kontrollü jestler sakinleştirir."}
+      ]
+    },
+    {id:"notfall",num:"06",title:"Fiziksel Acil Durum",sub:"Kaçış imkânsız olduğunda",type:"notfall",
+      sofort:["Yüksek sesle İMDAT bağır — tanık oluştur","Koruma pozisyonu: çene aşağı, kollar kafanın önünde","Yumuşak bölgeleri koru: şakaklar, boyun, karın","Odayı kullan — mobilya, engeller","Kaçma fırsatını hemen değerlendir"],
+      danach:["Durumu hemen belgele (fotoğraf, notlar)","Tanıkları belirle","Küçük olaylar için bile şikâyette bulun","Güvenilir birine anlat","Travma sonrası profesyonel yardım almak zayıflık değil"],
+      sofortLabel:"Anlık önlemler",danachLabel:"Sonrasında",
+      emergency:[{label:"Polis",num:"110",desc:"Almanya geneli · ücretsiz"},{label:"Acil",num:"112",desc:"AB geneli · ücretsiz"}],
+      extra:"BEYAZ HALKA\n116 006\nMağdur desteği · Pzt-Cum 7-21"
+    },
+    {id:"psycho",num:"07",title:"Psikolojik Koruma",sub:"Sınırlar · Manipülasyon · Sonrası",type:"psy",
+      items:[
+        {num:"A",title:"Sınır koyma",body:"Net ve sakin: 'Bu benim için bir seçenek değil.' Özür gerekmiyor. Sınır, bir saldırı değil bir ifadedir."},
+        {num:"B",title:"Manipülasyonu tanıma",body:"Suçluluk, baskı, gaslighting — adını koy, kabul etme. Konuşmayı bitirmek her zaman geçerli bir seçenektir."},
+        {num:"C",title:"Olay sonrası",body:"Durumu belgele. Güvenilir birine anlat. Süregelen stres için profesyonel yardım, sonuçtur — zayıflık değil."}
+      ]
+    },
+    {id:"training",num:"08",title:"Antrenman Senaryoları",sub:"Etkileşimli alıştırmalar",type:"training",
+      intro:"Altı gerçekçi durum. En iyi tepkiyi seç — seçiminin neden işe yarayıp yaramadığını hemen göreceksin.",
+      scenarios:[
+        {situation:"Süpermarket kasasındasın. Arkandaki kişi saldırgan bir şekilde sıranı aldığını söylüyor ve sesi yükseliyor.",question:"İlk olarak ne yaparsın?",options:["Güç göstermek için yüksek sesle geri bağır.","Sakin, yavaş ve alçak sesle yanıtla: 'Bunu sinir bozucu bulduğunuzu anlıyorum.'","Tek kelime etmeden hemen git.","Kişiyi görmezden gel ve başka yana bak."],correct:1,feedback:["Yanlış. Ses yüksekliği durumu tırmandırır — saldırganlığı yansıtırsın.","Doğru! Sakin, alçak ses en güçlü gerilim azaltma aracıdır. Yüzleşmeden kontrol sinyali verirsin.","Olası, ama iletişim kurmadan kişi sessizliğini tahrik olarak yorumlayabilir.","Görmezden gelmek saygısızlık olarak algılanabilir."]},
+        {situation:"Gece yalnız yürüyorsun. Tanımadığın biri iki sokak boyu seni takip ediyor.",question:"En mantıklı önlem hangisi?",options:["Dur ve kişiyle doğrudan yüzleş.","Hızlanarak kalabalık bir dükkâna ya da restorana gir, gerekirse acili ara.","Karanlık bir ara sokağa girerek iz kaybettir.","Yürümeye devam et ve hiçbir şey olmuyormuş gibi yap."],correct:1,feedback:["Yanlış. Bu durumda yüzleşme gereksiz yere risklidir.","Doğru! Kalabalık yerler daha güvenlidir. Hızlanmak farkında olduğunu gösterir. Şüphede acili ara.","Yanlış. Karanlık sokaklar tanık ve kaçış yollarını azaltır.","Yanlış. Görmezden gelmek seni tehlikeye doğru götürebilir."]},
+        {situation:"İş sonrası bir meslektaşın sana bir proje hakkında suçlamalar yöneltiyor. Giderek daha yüksek sesle ve kişisel oluyor.",question:"Durumu tırmandırmadan nasıl sınır koyarsın?",options:["Aynı yükseklikte karşılık ver ve görüşünü net yap.","Sakin bir şekilde söyle: 'Bunu tartışmaya hazırım — ama bu tonla değil.'","Konuşmayı hemen kes ve ayrıl.","Çatışmayı bitirmek için her şeyi kabul et."],correct:1,feedback:["Yanlış. Aynı tempo ve ses, tırmanmayı pekiştirir.","Doğru! Net bir sınır koyarsın, görüşmeye açık kalırsın ve suçlama olmadan öz-saygı sinyali verirsin.","Son adım olarak mümkün, ama eninde sonunda iletişim gerekir.","Yanlış. Sahte teslim, çatışmayı çözmez — erteler."]},
+        {situation:"Sokakta biri yüksek sesle telefonunu istiyor. Yalnızsın ve etrafta kimse yok.",question:"Doğru öncelik hangisi?",options:["Telefonu tutun ve saldırgana meydan oku.","Telefonu fırlat, koş, yüksek sesle İMDAT bağır.","Pazarlık yap ve zaman kazan.","Savunma pozisyonu al ve dövüş."],correct:1,feedback:["Yanlış. Hiçbir eşya fiziksel güvenliğinden daha değerli değildir.","Doğru! Maddi şeyler değiştirilebilir, sağlığın değil. Koş ve gürültü çıkar.","Pazarlık yapmak menzilde kalmanı sağlar — önce mesafe.","Dövüş son çaredir — kaçış gerçekten imkânsızsa."]},
+        {situation:"Spor yaparken iki kişinin giderek tırmanan bir sözel tartışmasına tanık oluyorsun. Biri etrafa eşya arar gibi bakıyor.",question:"Seyirci olarak ne yaparsın?",options:["Doğrudan araya gir ve ortaya geç.","Yüksek sesle 'Şimdi polisi arıyorum!' de ve 110'u ara.","Görmezden gel ve antrenmanına devam et.","Taraflardan birini destekle."],correct:1,feedback:["Yanlış. Seyirci olarak fiziksel müdahalede bulunursan kendin de mağdur olabilirsin.","Doğru! Yüksek sesle duyurmak faili tanıklara karşı açığa çıkarır. Polisi aramak her zaman doğru tepkidir.","Yanlış. İzlemek sorunu pekiştirir — tanıklar hayat kurtarabilir.","Yanlış. Desteklemek tırmanmayı artırır ve seni sorumlu yapar."]},
+        {situation:"Çevrenden biri seni arkadan konuşuyor ve gerçekleri çarpıtıyor (gaslighting).",question:"Psikolojik olarak kendini nasıl korursun?",options:["Kamuoyu önünde karşılık ver ve kişiyi ifşa et.","Gerçekleri belgele, güvenilir biriyle konuş ve net sınırlar ilet.","Her şeyi görmezden gel ve durmasını umut et.","Barışı korumak için özür dile."],correct:1,feedback:["Yanlış. Kanıtsız kamuoyu önündeki yüzleşme seni daha kötü duruma düşürebilir.","Doğru! Belgeleme seni korur. Güvenilir kişiler bakış açısı sunar. Sınırlar kalıbı kırar.","Gaslighting'i görmezden gelmek devam etmesine izin verir ve algıyı sarsabilir.","Yanlış. Yapmadığın bir şey için özür dilemek manipülatif anlatıyı onaylar."]}
+      ],
+      scenarioLabel:"Senaryo",questionLabel:"Soru",correctLabel:"Doğru!",wrongLabel:"Optimal değil.",
+      nextLabel:"İleri →",restartLabel:"Yeniden başlat",
+      completeLabel:"Tamamlandı",completeMsgs:["Mükemmel — tüm senaryolar doğru.","Çok iyi — neredeyse mükemmel.","İyi — gelişim alanı var.","Pratik yap — senaryoları tekrar gözden geçir."]
+    }
+  ]
+},
+fr: {
+  edition:"Guide pratique · 2025",
+  hero1:"RESTER", hero2:"SÛRE.",
+  sub:"Connaissances pratiques pour éviter les conflits, désamorcer les tensions et assurer sa protection personnelle — structuré, direct, sans détour.",
+  badge:"DÉ·ES·CA·LA·TION",qr:"Version en ligne",
+  nav:["01 Principe","02 Vigilance","03 Escalade","04 Désescalade","05 Corps","06 Urgence","07 Psychologie","08 Entraînement"],
+  navHrefs:["grundprinzip","awareness","eskalation","deeskalation","koerper","notfall","psycho","training"],
+  brand:"RESTER SÛRE.",
+  footer_text:"Guide pratique · 2025",
+  footer_warn:"Ne remplace pas une formation professionnelle.<br>Urgence : 110 / 112",
+  sections:[
+    {id:"grundprinzip",num:"01",title:"Principe fondamental",sub:"Le plus important d'abord",type:"principle",
+      quote:"Fuir bat chaque combat.",
+      body:"Partir ne coûte rien. Les confrontations physiques se terminent rarement sans conséquences — pour tout le monde. Chaque désescalade réussie est une victoire totale.<br><br>Parler protège. La vigilance protège. La distance protège. La force physique est le dernier recours, pas le premier.",
+      grid:[["01","Reconnaître","Lire les situations tôt, avant qu'elles n'escaladent."],["02","Éviter","Choisir des voies qui minimisent les risques."],["03","Désamorcer","Réduire la tension verbalement, créer de l'espace."],["04","Protéger","Quand tout échoue : fuir, se couvrir, crier."]]
+    },
+    {id:"awareness",num:"02",title:"Conscience situationnelle",sub:"La vigilance avant tout",type:"pillars",
+      items:[
+        {dark:true,num:"A",name:"Connaître les sorties",body:"Dans chaque nouvel espace : où sont les sorties ? Quelle voie est dégagée ? Ne jamais avoir le dos à la seule porte."},
+        {dark:false,num:"B",name:"Faire confiance à son instinct",body:"L'inconfort arrive souvent avant la pensée consciente. Si quelque chose semble faux, c'est souvent le cas. Ne pas rationaliser — réagir."},
+        {dark:false,num:"C",name:"Réduire les distractions",body:"Téléphone rangé dans les environnements inconnus. Écouteurs retirés. L'attention est la ressource la plus précieuse."}
+      ]
+    },
+    {id:"eskalation",num:"03",title:"Niveaux d'escalade",sub:"Modèle à quatre niveaux",type:"eskalation",
+      rows:[
+        {cls:"s-gruen",num:"1",stufe:"Vert\nCalme",signals:["Langage corporel ouvert et détendu","Tempo de parole normal","Aucun signe de tension"],action:["Rester détendu et vigilant","Garder les sorties en vue","Amical et ouvert"]},
+        {cls:"s-gelb",num:"2",stufe:"Jaune\nTension",signals:["Débit de parole accéléré","Tension de la mâchoire, bras croisés","Réponses courtes et sèches"],action:["Parler plus lentement et plus calmement","Augmenter la distance à 1,5 m min.","Adopter une position de côté"]},
+        {cls:"s-orange",num:"3",stufe:"Orange\nAgressivité",signals:["Cris, insultes","Gestes menaçants, proximité invasive","Regard qui cherche des objets"],action:["Planifier mentalement une voie de sortie","Garder les mains ouvertes et visibles","Impliquer des tiers"]},
+        {cls:"s-rot",num:"4",stufe:"Rouge\nMenace",signals:["Poings serrés, bras tendus","Corps en position d'attaque","Arme visible ou menacée"],action:["Fuir — immédiatement si possible","Crier AU SECOURS fort","Appeler le 17 / 112 au plus vite"]}
+      ],
+      sigLabel:"Signaux",actLabel:"Votre réaction"
+    },
+    {id:"deeskalation",num:"04",title:"Désescalade verbale",sub:"Le langage comme outil",type:"deeskalation",
+      pillars:[
+        {dark:true,num:"01",name:"Voix",body:"Grave, calme, lente — environ 20 % plus lentement que la normale. Ne pas chuchoter. La clarté signale le contrôle, pas la peur."},
+        {dark:true,num:"02",name:"Corps",body:"Mains ouvertes, position de côté, épaules légèrement abaissées. Pas de regard fixe, pas de pointage du doigt."},
+        {dark:true,num:"03",name:"Langage",body:"Phrases courtes, pas de reproches. Ne pas chercher à avoir raison. Construire des ponts, pas des murs."}
+      ],
+      doList:["'Je comprends que vous soyez en colère en ce moment.'","Nommer les émotions sans juger","Laisser des pauses — le silence n'est pas une faiblesse","Utiliser le prénom si connu","'Nous pouvons résoudre cela ensemble.'","Utiliser son propre calme comme ancre","Proposer une issue concrète"],
+      dontList:["'Calmez-vous !' — paternaliste","Donner des ordres ou menacer ouvertement","Interrompre ou couper la parole","Blagues ou sarcasme sous tension","'C'est vous qui avez commencé…'","Se placer directement en face","Parler plus fort que l'autre personne"],
+      doLabel:"Ce qui fonctionne",dontLabel:"Ce qui escalade",
+      phrases:[
+        {tag:"Empathie",main:"'Je vois que vous ne vous sentez pas écouté.'",why:"Reconnaît l'émotion sans donner raison. Construit un pont sans capituler."},
+        {tag:"Contrôle",main:"'Je suis là pour aider — de quoi avez-vous besoin maintenant ?'",why:"Déplace le focus vers la solution. Rend l'agency à l'autre."},
+        {tag:"Limite",main:"'Je suis prêt à en discuter — mais pas dans ces termes.'",why:"Pose une limite claire sans escalader."},
+        {tag:"Pause",main:"'Faisons une courte pause et reprenons ensuite.'",why:"Interrompt le cycle d'escalade."},
+        {tag:"Retrait",main:"'Je quitte cette situation — ce n'est pas un refus.'",why:"Explique le retrait sans provocation."}
+      ],
+      vcards:[
+        {t:"Débit de parole",b:"Ralentir consciemment — environ 20 % plus lentement. Un débit rapide signale la nervosité."},
+        {t:"Volume",b:"Ne jamais parler plus fort que l'autre. Parler moins fort oblige à l'écoute."},
+        {t:"Ton",b:"Égal, grave, factuel. Pas de supplications, pas de dureté. La voix comme ancre."},
+        {t:"Silence",b:"Des pauses de 3 à 5 secondes après une déclaration forte sont normales. Le silence laisse les choses s'installer."}
+      ]
+    },
+    {id:"koerper",num:"05",title:"Langage corporel",sub:"Signaux non verbaux",type:"body",
+      items:[
+        {title:"Mains ouvertes",body:"Paumes visibles et tournées vers l'avant — signale aucune intention cachée."},
+        {title:"Position de côté",body:"Ne pas se faire face. Un angle de 45° réduit la menace perçue des deux côtés."},
+        {title:"Contact visuel",body:"Maintenir — mais ne pas fixer. Des détournements naturels brefs sont normaux."},
+        {title:"Distance",body:"Au moins 1,5 m en situation tendue. Distance = temps = options."},
+        {title:"Épaules",body:"Légèrement abaissées, pas relevées. Les épaules relevées signalent la peur ou l'agressivité."},
+        {title:"Pas de gestes",body:"Pas de pointage du doigt. Pas de grands gestes. De petits gestes contrôlés apaisent."}
+      ]
+    },
+    {id:"notfall",num:"06",title:"Urgence physique",sub:"Quand la fuite est impossible",type:"notfall",
+      sofort:["Crier AU SECOURS fort — activer les témoins","Position de protection : menton baissé, bras devant la tête","Protéger les zones vulnérables : tempes, nuque, ventre","Utiliser l'espace — meubles, obstacles","Saisir la prochaine occasion de fuir"],
+      danach:["Documenter la situation immédiatement (photos, notes)","Identifier les témoins et noter leurs coordonnées","Porter plainte — même pour les petits incidents","Impliquer une personne de confiance","L'aide professionnelle après un traumatisme n'est pas une faiblesse"],
+      sofortLabel:"Actions immédiates",danachLabel:"Après",
+      emergency:[{label:"Police",num:"17",desc:"France · gratuit"},{label:"Urgences",num:"112",desc:"UE · gratuit"}],
+      extra:"FRANCE VICTIMES\n116 006\nAide aux victimes · Lun-Ven 9h-19h"
+    },
+    {id:"psycho",num:"07",title:"Protection psychologique",sub:"Limites · Manipulation · Suivi",type:"psy",
+      items:[
+        {num:"A",title:"Poser des limites",body:"Clair et calme : 'Ce n'est pas une option pour moi.' Pas d'excuse nécessaire. Une limite est une déclaration, pas une attaque."},
+        {num:"B",title:"Reconnaître la manipulation",body:"Culpabilité, pression, gaslighting — le nommer, ne pas s'y engager. Mettre fin à la conversation est toujours légitime."},
+        {num:"C",title:"Après un incident",body:"Documenter. Impliquer une personne de confiance. L'aide professionnelle pour un stress persistant est une conséquence, pas une faiblesse."}
+      ]
+    },
+    {id:"training",num:"08",title:"Scénarios d'entraînement",sub:"Exercices interactifs",type:"training",
+      intro:"Six situations réalistes. Choisissez la meilleure réaction — vous verrez immédiatement pourquoi elle fonctionne ou non.",
+      scenarios:[
+        {situation:"Vous êtes à la caisse du supermarché. Une personne derrière vous vous accuse agressivement d'avoir pris sa place. Elle monte en volume.",question:"Que faites-vous en premier ?",options:["Crier en retour pour montrer de la force.","Répondre calmement et lentement d'une voix douce : 'Je comprends que cela vous dérange.'","Partir immédiatement sans un mot.","Ignorer la personne et regarder ailleurs."],correct:1,feedback:["Faux. Le volume escalade — vous renvoyez l'agression.","Correct ! Une voix calme et grave est l'outil de désescalade le plus puissant. Vous signalez le contrôle sans confrontation.","Possible, mais sans communication la personne peut interpréter votre silence comme une provocation.","Ignorer peut sembler irrespectueux et aggraver la situation."]},
+        {situation:"Vous marchez seul la nuit. Une personne inconnue vous suit depuis deux coins de rue.",question:"Quelle est l'action la plus sensée ?",options:["S'arrêter et confronter directement la personne.","Accélérer, entrer dans un commerce ou restaurant animé, appeler les secours si nécessaire.","Tourner dans une ruelle sombre pour la semer.","Continuer à marcher comme si de rien n'était."],correct:1,feedback:["Faux. La confrontation ici est inutilement risquée.","Correct ! Les endroits animés sont plus sûrs. Accélérer montre que vous êtes conscient. En cas de doute, appelez.","Faux. Les ruelles sombres réduisent les témoins et les voies de fuite.","Faux. Ignorer peut vous mener davantage vers le danger."]},
+        {situation:"Une collègue vous confronte après le travail en vous faisant des reproches sur un projet. Elle devient de plus en plus forte et personnelle.",question:"Comment posez-vous une limite sans escalader ?",options:["Parler au même volume et exposer votre point de vue.","Dire calmement : 'Je suis prêt à en discuter — mais pas sur ce ton.'","Mettre fin à la conversation immédiatement et partir.","Tout admettre pour mettre fin au conflit."],correct:1,feedback:["Faux. Même tempo et volume renforce l'escalade.","Correct ! Vous posez une limite claire, restez ouvert à la discussion et signalez le respect de soi — sans accusation.","Possible comme dernière étape, mais une communication est finalement nécessaire.","Faux. La capitulation ne résout pas le conflit — elle le reporte."]},
+        {situation:"Quelqu'un dans la rue réclame bruyamment votre téléphone. Vous êtes seul et personne n'est en vue.",question:"Quelle est la bonne priorité ?",options:["Garder le téléphone et affronter l'agresseur.","Jeter le téléphone, courir, crier AU SECOURS.","Négocier et gagner du temps.","Prendre une position défensive et se battre."],correct:1,feedback:["Faux. Aucun objet ne vaut votre intégrité physique.","Correct ! Le matériel est remplaçable, votre santé non. Courir et faire du bruit.","Négocier vous maintient à portée — distance d'abord.","Se battre est le dernier recours — seulement si la fuite est vraiment impossible."]},
+        {situation:"Au sport vous voyez deux personnes dans une dispute verbale qui s'intensifie. L'une d'elles cherche déjà des objets.",question:"Que faites-vous en tant que spectateur ?",options:["Vous interposer directement entre les deux personnes.","Dire fort et clairement 'J'appelle la police maintenant !' et composer le 17.","Regarder ailleurs et continuer.","Encourager l'un des participants."],correct:1,feedback:["Faux. En tant que spectateur vous risquez vous-même d'être victime si vous intervenez physiquement.","Correct ! L'annoncer fort expose l'agresseur devant des témoins. Appeler la police est toujours la bonne réaction.","Faux. Regarder vous rend complice — les témoins peuvent sauver des vies.","Faux. Encourager escalade et vous rend partiellement responsable."]},
+        {situation:"Quelqu'un dans votre entourage dit du mal de vous et déforme les faits (gaslighting).",question:"Comment vous protégez-vous psychologiquement ?",options:["Riposter publiquement et exposer la personne.","Documenter les faits, parler à une personne de confiance et communiquer des limites claires.","Tout ignorer et espérer que ça s'arrête.","S'excuser pour maintenir la paix."],correct:1,feedback:["Faux. La confrontation publique sans preuves peut vous mettre en mauvaise position.","Correct ! La documentation vous protège. Une personne de confiance offre de la perspective. Fixer des limites brise le schéma.","Ignorer laisse le gaslighting continuer et peut déstabiliser votre perception.","Faux. S'excuser pour quelque chose que vous n'avez pas fait confirme le récit manipulateur."]}
+      ],
+      scenarioLabel:"Scénario",questionLabel:"Question",correctLabel:"Correct !",wrongLabel:"Pas optimal.",
+      nextLabel:"Suivant →",restartLabel:"Recommencer",
+      completeLabel:"Terminé",completeMsgs:["Excellent — tous les scénarios réussis.","Très bien — presque parfait.","Bien — des axes d'amélioration existent.","Continuez à pratiquer — repassez les scénarios."]
+    }
+  ]
+}
+};
+
+/* ═══════════════════════════════════
+   RENDER ENGINE
+═══════════════════════════════════ */
+let currentLang = 'de';
+
+function esc(s){ return String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;'); }
+
+function renderNav(d){
+  document.getElementById('nav-links').innerHTML = d.nav.map((n,i)=>
+    `<a class="nav-link" href="#${d.navHrefs[i]}">${esc(n)}</a>`
+  ).join('');
+}
+
+function renderMasthead(d){
+  document.getElementById('lbl-edition').textContent = d.edition;
+  document.getElementById('lbl-hero1').childNodes[0].nodeValue = d.hero1;
+  document.getElementById('lbl-hero2').textContent = d.hero2;
+  document.getElementById('lbl-sub').textContent = d.sub;
+  document.getElementById('lbl-badge').textContent = d.badge;
+  document.getElementById('lbl-qr').textContent = d.qr;
+  document.getElementById('ft-brand').textContent = d.brand;
+  document.getElementById('ft-text').textContent = d.footer_text;
+  document.getElementById('ft-warn').innerHTML = d.footer_warn;
+}
+
+function renderSection(sec, d){
+  let html = `<section id="${sec.id}" aria-labelledby="h-${sec.id}">`;
+  html += `<div class="section-header"><span class="section-num">${sec.num}</span><h2 class="section-title" id="h-${sec.id}">${esc(sec.title)}</h2><span class="section-sub">${esc(sec.sub)}</span></div>`;
+
+  if(sec.type==='principle'){
+    html += `<div class="principle-block"><div class="principle-quote">${esc(sec.quote)}</div><div class="principle-body">${sec.body}</div></div>`;
+    html += `<div class="awareness-grid">${sec.grid.map((g,i)=>`<div class="aw-cell"${i===sec.grid.length-1?' style="border-right:none"':''}><div class="aw-num">${esc(g[0])}</div><div class="aw-title">${esc(g[1])}</div><div class="aw-body">${esc(g[2])}</div></div>`).join('')}</div>`;
+  }
+  else if(sec.type==='pillars'){
+    html += `<div class="pillars">${sec.items.map((p,i)=>`<div class="pillar${p.dark?' pillar-bg':''}"${i===sec.items.length-1?' style="border-right:none"':''}><div class="pillar-num">${esc(p.num)}</div><div class="pillar-name">${esc(p.name)}</div><div class="pillar-body">${esc(p.body)}</div></div>`).join('')}</div>`;
+  }
+  else if(sec.type==='eskalation'){
+    html += `<div class="esc-table">${sec.rows.map((r,i)=>`<div class="esc-row ${r.cls}"${i===sec.rows.length-1?' style="border-bottom:none"':''}><div class="esc-num">${esc(r.num)}</div><div class="esc-stufe">${r.stufe.replace('\n','<br>')}</div><div class="esc-signals"><div class="esc-col-label">${esc(sec.sigLabel)}</div><ul class="esc-list">${r.signals.map(s=>`<li>${esc(s)}</li>`).join('')}</ul></div><div class="esc-action"><div class="esc-col-label">${esc(sec.actLabel)}</div><ul class="esc-list">${r.action.map(a=>`<li>${esc(a)}</li>`).join('')}</ul></div></div>`).join('')}</div>`;
+  }
+  else if(sec.type==='deeskalation'){
+    html += `<div class="pillars">${sec.pillars.map((p,i)=>`<div class="pillar${p.dark?' pillar-bg':''}"${i===2?' style="border-right:none"':''}><div class="pillar-num">${esc(p.num)}</div><div class="pillar-name">${esc(p.name)}</div><div class="pillar-body">${esc(p.body)}</div></div>`).join('')}</div>`;
+    html += `<div class="do-dont"><div class="do-col"><div class="dd-label">${esc(sec.doLabel)}</div><ul class="dd-list">${sec.doList.map(x=>`<li>${esc(x)}</li>`).join('')}</ul></div><div class="dont-col"><div class="dd-label">${esc(sec.dontLabel)}</div><ul class="dd-list">${sec.dontList.map(x=>`<li>${esc(x)}</li>`).join('')}</ul></div></div>`;
+    html += `<div class="phrases">${sec.phrases.map((p,i)=>`<div class="phrase-row"${i===sec.phrases.length-1?' style="border-bottom:none"':''}><div class="phrase-tag">${esc(p.tag)}</div><div class="phrase-content"><div class="phrase-main">${esc(p.main)}</div><div class="phrase-why">${esc(p.why)}</div></div></div>`).join('')}</div>`;
+    html += `<div class="voice-grid">${sec.vcards.map((v,i)=>`<div class="vcard"><div class="vcard-title">${esc(v.t)}</div><div class="vcard-body">${esc(v.b)}</div></div>`).join('')}</div>`;
+  }
+  else if(sec.type==='body'){
+    html += `<div class="body-grid">${sec.items.map((b,i)=>`<div class="bc"${i%3===2?' style="border-right:none"':''}><div class="bc-icon"><svg viewBox="0 0 24 24"><rect x="4" y="4" width="16" height="16" rx="2" fill="currentColor"/></svg></div><div class="bc-title">${esc(b.title)}</div><div class="bc-body">${esc(b.body)}</div></div>`).join('')}</div>`;
+  }
+  else if(sec.type==='notfall'){
+    const numColor = '#b02020';
+    html += `<div class="emergency-block"><div><div class="em-col-title">${esc(sec.sofortLabel)}</div><ul class="em-list">${sec.sofort.map(x=>`<li>${esc(x)}</li>`).join('')}</ul></div><div><div class="em-col-title">${esc(sec.danachLabel)}</div><ul class="em-list">${sec.danach.map(x=>`<li>${esc(x)}</li>`).join('')}</ul></div><div class="notruf-block">${sec.emergency.map(e=>`<div><div class="notruf-label">${esc(e.label)}</div><div class="notruf-num">${esc(e.num)}</div><div class="notruf-desc">${esc(e.desc)}</div></div>`).join('')}<div style="flex:1;display:flex;align-items:center;justify-content:flex-end"><div style="font-family:var(--font-m);font-size:10px;letter-spacing:.08em;color:#555;text-align:right;line-height:1.8">${esc(sec.extra).replace(/\n/g,'<br>')}</div></div></div></div>`;
+  }
+  else if(sec.type==='psy'){
+    html += `<div class="psy-grid">${sec.items.map((p,i)=>`<div class="psy-cell"${i===sec.items.length-1?' style="border-right:none"':''}><div class="psy-num">${esc(p.num)}</div><div class="psy-title">${esc(p.title)}</div><div class="psy-body">${esc(p.body)}</div></div>`).join('')}</div>`;
+  }
+  else if(sec.type==='training'){
+    html += renderTraining(sec);
+  }
+
+  html += `</section>`;
+  return html;
+}
+
+function renderTraining(sec){
+  const tabs = sec.scenarios.map((s,i)=>`<button class="sc-tab${i===0?' active':''}" onclick="scTab(${i})">${esc(sec.scenarioLabel)} ${i+1}</button>`).join('');
+  let html = `<div class="training-intro"><p>${esc(sec.intro)}</p></div>`;
+  html += `<div class="scenario-shell"><div class="scenario-nav">${tabs}</div>`;
+  sec.scenarios.forEach((sc,si)=>{
+    html += `<div id="sc-panel-${si}" style="display:${si===0?'block':'none'}">`;
+    html += `<div class="scenario-body">`;
+    html += `<div class="sc-situation"><div class="sc-situation-label">${esc(sec.scenarioLabel)} ${si+1} / ${sec.scenarios.length}</div><div class="sc-situation-text">${esc(sc.situation)}</div></div>`;
+    html += `<div style="display:flex;align-items:center;margin-bottom:.75rem"><div class="sc-progress">${sc.options.map((_,i)=>`<div class="sc-dot${i===0?' current':''}" id="sc-dot-${si}-${i}"></div>`).join('')}</div><div class="sc-score" id="sc-score-${si}">0 / ${sc.options.length}</div></div>`;
+    html += `<div class="sc-question">${esc(sc.question)}</div>`;
+    html += `<div class="sc-options" id="sc-opts-${si}">${sc.options.map((o,oi)=>`<button class="sc-option" onclick="scChoose(${si},${oi})"><span class="sc-option-letter">${String.fromCharCode(65+oi)}</span><span>${esc(o)}</span></button>`).join('')}</div>`;
+    html += `<div class="sc-feedback good" id="sc-fb-good-${si}"><strong>${esc(sec.correctLabel)}</strong><span id="sc-fb-good-text-${si}"></span></div>`;
+    html += `<div class="sc-feedback bad" id="sc-fb-bad-${si}"><strong>${esc(sec.wrongLabel)}</strong><span id="sc-fb-bad-text-${si}"></span></div>`;
+    html += `<button class="sc-next" id="sc-next-${si}" onclick="scNext(${si},${sec.scenarios.length})">${esc(sec.nextLabel)}</button>`;
+    html += `</div></div>`;
+  });
+  html += `<div class="sc-complete" id="sc-complete"><div class="sc-complete-num" id="sc-complete-num">0/${sec.scenarios.length}</div><div class="sc-complete-label">${esc(sec.completeLabel)}</div><div class="sc-complete-msg" id="sc-complete-msg"></div><button class="sc-restart" onclick="scRestart()">${esc(sec.restartLabel)}</button></div>`;
+  html += `</div>`;
+  return html;
+}
+
+function setLang(lang){
+  currentLang = lang;
+  document.querySelectorAll('.lang-btn').forEach(b=>b.classList.remove('active'));
+  document.querySelector(`.lang-btn[onclick="setLang('${lang}')"]`).classList.add('active');
+  document.documentElement.lang = lang;
+  const d = CONTENT[lang];
+  renderMasthead(d);
+  renderNav(d);
+  document.getElementById('main-content').innerHTML = d.sections.map(s=>renderSection(s,d)).join('');
+  scState = {};
+}
+
+/* ═══════════════════════════════════
+   TRAINING LOGIC
+═══════════════════════════════════ */
+let scState = {};
+
+function scTab(idx){
+  const lang = CONTENT[currentLang];
+  const total = lang.sections.find(s=>s.type==='training').scenarios.length;
+  for(let i=0;i<total;i++){
+    const p=document.getElementById(`sc-panel-${i}`);
+    if(p) p.style.display=i===idx?'block':'none';
+  }
+  document.querySelectorAll('.sc-tab').forEach((t,i)=>t.classList.toggle('active',i===idx));
+}
+
+function scChoose(si, oi){
+  const sec = CONTENT[currentLang].sections.find(s=>s.type==='training');
+  const sc = sec.scenarios[si];
+  const opts = document.querySelectorAll(`#sc-opts-${si} .sc-option`);
+  opts.forEach((o,i)=>{
+    o.disabled=true;
+    if(i===sc.correct) o.classList.add('correct');
+    else if(i===oi && oi!==sc.correct) o.classList.add('wrong');
+    else o.classList.add('neutral');
+  });
+  const correct = oi===sc.correct;
+  const fbGood=document.getElementById(`sc-fb-good-${si}`);
+  const fbBad=document.getElementById(`sc-fb-bad-${si}`);
+  if(correct){ fbGood.classList.add('show'); document.getElementById(`sc-fb-good-text-${si}`).textContent=sc.feedback[oi]; }
+  else { fbBad.classList.add('show'); document.getElementById(`sc-fb-bad-text-${si}`).textContent=sc.feedback[oi]; }
+  document.getElementById(`sc-next-${si}`).classList.add('show');
+  if(!scState[si]) scState[si]={answered:0,score:0};
+  scState[si].answered++;
+  if(correct) scState[si].score++;
+  document.getElementById(`sc-score-${si}`).textContent=`${scState[si].score} / ${scState[si].answered}`;
+  const dots=document.querySelectorAll(`[id^="sc-dot-${si}-"]`);
+  dots.forEach((d,i)=>{ if(i<scState[si].answered){ d.classList.remove('current'); d.classList.add(i===oi&&oi===sc.correct?'done-good':i===sc.correct?'done-good':'done-bad'); } });
+}
+
+function scNext(si, total){
+  if(si<total-1){ scTab(si+1); }
+  else {
+    const sec=CONTENT[currentLang].sections.find(s=>s.type==='training');
+    const totalSc=sec.scenarios.length;
+    let score=0;
+    sec.scenarios.forEach((_,i)=>{ if(scState[i]) score+=scState[i].score; });
+    const pct=Math.round(score/totalSc*100);
+    document.getElementById('sc-complete').classList.add('show');
+    document.getElementById('sc-complete-num').textContent=`${score}/${totalSc}`;
+    const msgs=sec.completeMsgs;
+    const msg=pct===100?msgs[0]:pct>=80?msgs[1]:pct>=60?msgs[2]:msgs[3];
+    document.getElementById('sc-complete-msg').textContent=msg;
+    document.querySelectorAll('.sc-tab').forEach(t=>t.classList.remove('active'));
+    for(let i=0;i<totalSc;i++){ const p=document.getElementById(`sc-panel-${i}`); if(p) p.style.display='none'; }
+  }
+}
+
+function scRestart(){
+  scState={};
+  document.getElementById('sc-complete').classList.remove('show');
+  setLang(currentLang);
+  document.querySelector('#training').scrollIntoView({behavior:'smooth'});
+}
+
+/* ═══════════════════════════════════
+   INIT
+═══════════════════════════════════ */
+setLang('de');
+</script>
+</body>
+</html>
